@@ -13,26 +13,30 @@ module MarkdownViews
       # remainder all considered private
 
       def render_md(input)
-        doc = Commonmarker.parse(input, options: {
-          extension: MarkdownViews.extensions,
-          parse: MarkdownViews.parsing_opts,
-        })
+        cm = commonmarker
+        doc = cm.parse(input)
 
         if MarkdownViews.transformers.include? :code_blocks
           code_blocks = transform_code_blocks(doc)
         end
 
-        out = doc.to_html(
-          options: {
-            extension: MarkdownViews.extensions,
-            render: MarkdownViews.rendering_opts,
-          },
-          plugins: MarkdownViews.plugins
-        )
+        out = cm.to_html(doc)
         code_blocks&.each do |uuid, cb|
           out.sub! uuid, cb
         end
         out
+      end
+
+      # built per render so runtime changes to MarkdownViews config take effect
+      def commonmarker
+        Commonmarker.new(
+          options: {
+            extension: MarkdownViews.extensions,
+            parse:     MarkdownViews.parsing_opts,
+            render:    MarkdownViews.rendering_opts,
+          },
+          plugins: MarkdownViews.plugins
+        )
       end
 
       def rouge_formatter
