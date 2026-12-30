@@ -4,6 +4,7 @@
   If your app customizes `MarkdownViews.rendering_opts`, note that `alert_style` and `list_style` now require Symbols (eg: `:semantic`, not `'semantic'`); Strings raise `TypeError`.
   CommonMarker 3 is built on comrak 1.x, which changed output in some edge cases (footnotes, empty heading ids, deeply nested lists). See CommonMarker's UPGRADING.md.
 - (Breaking) Require Ruby 3.2+, as CommonMarker 3.x does
+- (Breaking) Require Rails 8.0+ and Rouge 5.x, completing the deprecations announced in 4.0.0
 - Render with a single `Commonmarker` instance per call, so options are processed once instead of twice
 - Remove the `header_id_prefix` extension key, which was never a CommonMarker option
 

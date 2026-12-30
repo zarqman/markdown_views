@@ -21,8 +21,8 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.2'
 
   spec.add_dependency 'commonmarker', '>= 3', '< 4'
-  spec.add_dependency 'rails', '>= 6.1'
-  spec.add_dependency 'rouge', '>= 4', '< 6'
+  spec.add_dependency 'rails', '>= 8.0'
+  spec.add_dependency 'rouge', '>= 5', '< 6'
   spec.add_dependency 'securerandom'
 
   spec.add_development_dependency "minitest-reporters"

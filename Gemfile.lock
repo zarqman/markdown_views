@@ -3,8 +3,8 @@ PATH
   specs:
     markdown_views (5.0.0)
       commonmarker (>= 3, < 4)
-      rails (>= 6.1)
-      rouge (>= 4, < 6)
+      rails (>= 8.0)
+      rouge (>= 5, < 6)
       securerandom
 
 GEM

@@ -77,13 +77,13 @@ Add to Gemfile:
 
 ## Gem versions
 
-The 5.x series uses CommonMarker 3.x and Rouge. It is compatible with Rails 6.1-8+.
+The 5.x series uses CommonMarker 3.x and Rouge 5.x. It is compatible with Rails 8+.
 The 4.x series uses CommonMarker 2.x and Rouge. It is compatible with Rails 6.1-8+.
 The 3.x series uses CommonMarker 1.x or 2.x and Rouge. It is compatible with Rails 6.1-8+.
 
 #### Upgrading from 4.x to 5.x
 
-5.0 requires CommonMarker 3.x. MarkdownViews' default rendering is unchanged. If you customize `MarkdownViews.extensions`, `parsing_opts`, or `rendering_opts`:
+5.0 requires CommonMarker 3.x, Rails 8.0+, Rouge 5.x, and Ruby 3.2+. MarkdownViews' default rendering is unchanged. If you customize `MarkdownViews.extensions`, `parsing_opts`, or `rendering_opts`:
 - `alert_style` and `list_style` take Symbols instead of Strings.
 - CommonMarker 3 silently ignores unknown option keys, so double-check any custom keys against [CommonMarker's documentation](https://github.com/gjtorikian/commonmarker#options-and-plugins).
 
